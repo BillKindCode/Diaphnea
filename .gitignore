@@ -10,3 +10,10 @@
 # MapDataProcessing generated files
 /Map/generated/
 /Map/diagnostics/
+
+# C++ build outputs
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+Win32/
