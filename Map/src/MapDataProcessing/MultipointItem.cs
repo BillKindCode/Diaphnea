@@ -32,6 +32,12 @@ namespace MapDataProcessing
             ++_instanceCounter;
         }
 
+        internal static void Reset()
+        {
+            _generationCounter = 0;
+            _instanceCounter = 0;
+        }
+
         internal void AddLine(XmlResolution resolution, List<GeoPoint> line)
         {
             _lineDictionary.Add(resolution, line);

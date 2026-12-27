@@ -83,6 +83,6 @@ namespace MapDataProcessing
         }
 
         public List<GeoPoint> AttachmentLine { get { return _polygonData.PointList; } }
-        public MultipointItem SmoothedAttachmentLine { get { throw new NotImplementedException() /* return _smoothedPolygonMapItem*/; } }
+        public MultipointItem SmoothedAttachmentLine { get { return _smoothedPolygonMapItem; } }
     }
 }

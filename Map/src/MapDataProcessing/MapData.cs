@@ -5,7 +5,6 @@ namespace MapDataProcessing
 {
     internal class MapData
     {
-        private readonly string _dataFileName;
         private readonly XmlMapData _xmlMapData;
         private readonly Dictionary<string, Look> _lookDictionary = new Dictionary<string, Look>();
         private readonly List<Look> _lookList = new List<Look>();
@@ -14,9 +13,8 @@ namespace MapDataProcessing
 
         private readonly Dictionary<XmlResolution, LineSuperposer> _lineSuperposerDictionary = new Dictionary<XmlResolution, LineSuperposer>();
 
-        internal MapData(string dataFileName, XmlMapData xmlMapData)
+        internal MapData(XmlMapData xmlMapData)
         {
-            _dataFileName = dataFileName;
             _xmlMapData = xmlMapData;
             foreach (XmlPolygonLook1 polygonLook1 in _xmlMapData.lookList.polygonLookList1)
             {
@@ -63,11 +61,6 @@ namespace MapDataProcessing
         {
             get { return _xmlMapData; }
         }
-
-        /*internal string DataFileName
-        {
-            get { return _dataFileName; }
-        }*/
 
         internal Look GetLook(string id)
         {

@@ -2,7 +2,7 @@
   "profiles": {
     "MapDataProcessing": {
       "commandName": "Project",
-      "commandLineArgs": "../../../../../data/MapData_France.xml"
+      "commandLineArgs": "../../../../../data/MapData_France.xml ../../../../../data/MapData_Gabon.xml"
     }
   }
 }

@@ -1,16 +1,11 @@
 // SPDX-FileCopyrightText: 2016-2018, 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Globalization;
-using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Serialization;
-using System.IO;
 
 namespace MapDataProcessing
 {
@@ -42,6 +37,7 @@ namespace MapDataProcessing
             Look.Reset();
             Category.Reset();
             KmlFileData.Reset();
+            MultipointItem.Reset();
 
             if (result == 0)
             {
@@ -206,7 +202,7 @@ namespace MapDataProcessing
                 }
             }
 
-            _mapData = new MapData(_configFile, mapData);
+            _mapData = new MapData(mapData);
 
             MessageLogger.LogFileName = mapData.parameters.logFileName;
             MessageLogger.FileLogLevel = mapData.parameters.fileLogLevel;
@@ -367,6 +363,10 @@ namespace MapDataProcessing
             {
                 //MessageLogger.AddMessage(XmlLogLevelEnum.MESSAGE, String.Format("Browsing Kml path {0} ...", path));
                 List<String> entries = new List<String>(Directory.EnumerateFileSystemEntries(path));
+
+                // Ensure reproducible output across operating systems by processing files in a consistent order.
+                entries.Sort(StringComparer.Ordinal);
+
                 foreach (String entry in entries)
                 {
                     if (AddKmlFiles(entry) != 0) return -1;
