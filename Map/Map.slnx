@@ -4,6 +4,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="MapServer/MapServer.vcxproj" Id="d1fd6721-58f1-4738-86ce-daeb03cb2d22" />
+  <Project Path="src/MapServer/MapServer.vcxproj" Id="d1fd6721-58f1-4738-86ce-daeb03cb2d22" />
   <Project Path="src/MapDataProcessing/MapDataProcessing.csproj" />
 </Solution>
