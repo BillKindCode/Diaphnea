@@ -3,9 +3,9 @@
 
 #include "MapServer.h"
 #include "ThreadInfo.h"
-/*#include "Request.h"
+#include "Requests/Request.h"
 #include "MessageTypeEnum.h"
-#include "ErrorEnum.h"*/
+#include "ErrorEnum.h"
 #include "Data/CommonData.h"
 /*#include "TextDisplayer.h"
 #include "SvgCreator.h"*/
@@ -37,8 +37,8 @@ namespace map_server
 
     int MapServer::run(void)
     {
-        /*Request::setCoutMutex(&_coutMutex);
-        TextDisplayer::setCoutMutex(&_coutMutex);
+        Request::setCoutMutex(&_coutMutex);
+        /*TextDisplayer::setCoutMutex(&_coutMutex);
         SvgCreator::setCoutMutex(&_coutMutex);*/
 
         _timeoutReference = time(0);
@@ -216,19 +216,22 @@ namespace map_server
                 }
             }
 
-            /*Request* request = Request::createRequest(_commonData, tokenVector);
+            Request* request = Request::createRequest(_commonData, tokenVector);
 
-            if (request != 0) request->execute();*/
+            if (request != 0)
+            {
+                request->execute();
+            }
 
             delete[] req;
-            //delete request;
+            delete request;
         }
         catch (...)
         {
             _coutMutex.lock();
-            /*std::cout << "0 -1 " << map_server::ERROR_ << " {\"error\":" << map_server::UNHANDLED_EXCEPTION
-                << ",\"message\":\"Unhandled exception while processing this request: " << requestString << "\"}" << std::endl;
-            _coutMutex.unlock();*/
+            std::cout << "0 -1 " << map_server::ERROR_ << " {\"error\":" << map_server::UNHANDLED_EXCEPTION
+                      << ",\"message\":\"Unhandled exception while processing this request: " << requestString << "\"}" << std::endl;
+            _coutMutex.unlock();
             exit(0);
         }
     }

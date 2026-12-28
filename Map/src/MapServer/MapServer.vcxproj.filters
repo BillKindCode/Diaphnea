@@ -19,11 +19,17 @@
     <Filter Include="Fichiers sources\Data">
       <UniqueIdentifier>{e32a1a72-7924-42c3-960d-3981e7a55f96}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\GeneraetdCode">
-      <UniqueIdentifier>{ef88e48d-1569-4046-bc4d-a4b92c6aec34}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers sources\GeneratedCode">
       <UniqueIdentifier>{5f64c717-7124-4253-88e5-05d4c321c4c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\GeneratedCode">
+      <UniqueIdentifier>{ef88e48d-1569-4046-bc4d-a4b92c6aec34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Requests">
+      <UniqueIdentifier>{8798eac2-5d55-4aac-816f-0448c032f603}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Requests">
+      <UniqueIdentifier>{2b2b0aae-79de-4693-98c5-928435f847e7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -43,7 +49,22 @@
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
     <ClInclude Include="..\..\generated\cpp\_France\PointLists.h">
-      <Filter>Fichiers d%27en-tête\GeneraetdCode</Filter>
+      <Filter>Fichiers d%27en-tête\GeneratedCode</Filter>
+    </ClInclude>
+    <ClInclude Include="MessageTypeEnum.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ErrorEnum.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\Request.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\MapInfoRequest.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\MapData.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1648,6 +1669,12 @@
     </ClCompile>
     <ClCompile Include="..\..\generated\cpp\_France\Strings.cpp">
       <Filter>Fichiers sources\GeneratedCode</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\Request.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\MapInfoRequest.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

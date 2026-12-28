@@ -145,7 +145,12 @@
     <ClInclude Include="Data\CommonData.h" />
     <ClInclude Include="Data\ElementInfo.h" />
     <ClInclude Include="Data\ElementTypeEnum.h" />
+    <ClInclude Include="Data\MapData.h" />
+    <ClInclude Include="ErrorEnum.h" />
     <ClInclude Include="MapServer.h" />
+    <ClInclude Include="MessageTypeEnum.h" />
+    <ClInclude Include="Requests\MapInfoRequest.h" />
+    <ClInclude Include="Requests\Request.h" />
     <ClInclude Include="ThreadInfo.h" />
   </ItemGroup>
   <ItemGroup>
@@ -682,6 +687,8 @@
     <ClCompile Include="Data\CommonData.cpp" />
     <ClCompile Include="MapServer.cpp" />
     <ClCompile Include="map_server.cpp" />
+    <ClCompile Include="Requests\MapInfoRequest.cpp" />
+    <ClCompile Include="Requests\Request.cpp" />
     <ClCompile Include="ThreadInfo.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

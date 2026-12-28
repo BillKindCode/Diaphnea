@@ -30,11 +30,9 @@ namespace map_server
         CommonData(void);
         ~CommonData();
 
-        _Acquires_lock_(_mutex)
-        void lock(void) { _mutex.lock(); }
+        _Acquires_lock_(_mutex) void lock(void) { _mutex.lock(); }
 
-        _Releases_lock_(_mutex)
-        void unlock(void) { _mutex.unlock(); }
+        _Releases_lock_(_mutex) void unlock(void) { _mutex.unlock(); }
 
         /*ElementTypeEnum getElementType(const std::string& elementId);
         const PointElement *getLastElementAsPoint(void) const;

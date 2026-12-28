@@ -14,7 +14,11 @@ namespace map_server
         const int _offset;
 
     public:
-        ElementInfo(ElementTypeEnum type, int offset) : _type(type), _offset(offset) {}
+        ElementInfo(ElementTypeEnum type, int offset) :
+            _type(type),
+            _offset(offset)
+        {
+        }
 
         ElementTypeEnum getType(void) const { return _type; }
         int getOffset(void) const { return _offset; }
