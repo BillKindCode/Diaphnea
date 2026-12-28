@@ -50,8 +50,13 @@ namespace map_server
 
         try
         {
-            requestType = static_cast<MessageTypeEnum>(std::stoi(tokenVector[2]));
-            requestTypeOk = true;
+            int requestTypeInt = std::stoi(tokenVector[2]);
+
+            if (requestTypeInt >= MAP_IDS && requestTypeInt <= ERROR_)
+            {
+                requestType = static_cast<MessageTypeEnum>(requestTypeInt);
+                requestTypeOk = true;
+            }
         }
         catch (...)
         {
