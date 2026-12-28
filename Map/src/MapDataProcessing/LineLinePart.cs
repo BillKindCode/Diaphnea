@@ -70,9 +70,10 @@ namespace MapDataProcessing
 
         internal static int SmoothAll(MapData mapData)
         {
+            List<LineLinePart> path = new List<LineLinePart>();
             foreach (LineLinePart part in _partDictionary.Values)
             {
-                if (part.Smooth(mapData) != 0)
+                if (part.Smooth(mapData, path) != 0)
                 {
                     return -1;
                 }
@@ -81,26 +82,37 @@ namespace MapDataProcessing
             return 0;
         }
 
-        private int Smooth(MapData mapData)
+        private int Smooth(MapData mapData, List<LineLinePart> path)
         {
             if (_smoothed) return 0;
-            if (Attachment1 is LineLinePart)
+
+            int cycleStart = path.IndexOf(this);
+            if (cycleStart >= 0)
+            {
+                string cycle = string.Join(" -> ", path.Skip(cycleStart).Append(this).Select(part => part._lineData.Path));
+                MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, $"Circular dependency between line parts: {cycle}");
+                return -1;
+            }
+
+            path.Add(this);
+            if (Attachment1 is LineLinePart first)
             {
                 _smoothedLineMapItem.Cap1Round = false;
-                if (((LineLinePart)Attachment1).Smooth(mapData) != 0)
+                if (first.Smooth(mapData, path) != 0)
                 {
                     return -1;
                 }
             }
 
-            if (Attachment2 is LineLinePart)
+            if (Attachment2 is LineLinePart second)
             {
                 _smoothedLineMapItem.Cap2Round = false;
-                if (((LineLinePart)Attachment2).Smooth(mapData) != 0)
+                if (second.Smooth(mapData, path) != 0)
                 {
                     return -1;
                 }
             }
+            path.RemoveAt(path.Count - 1);
 
             foreach (XmlResolution resolution in mapData.XmlMapData.resolutionList)
             {
