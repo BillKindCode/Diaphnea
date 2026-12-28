@@ -168,7 +168,11 @@ namespace MapDataProcessing
                 {
                     Console.WriteLine("Error in file {0}", _configFile);
                     Console.WriteLine(e.Message);
-                    if (e.InnerException != null) Console.WriteLine(e.InnerException.Message);
+                    if (e.InnerException != null)
+                    {
+                        Console.WriteLine(e.InnerException.Message);
+                    }
+
                     return -1;
                 }
             }
@@ -197,7 +201,11 @@ namespace MapDataProcessing
                 {
                     Console.WriteLine("Fail to deserialize content of file {0}", _configFile);
                     Console.WriteLine(e.Message);
-                    if (e.InnerException != null) Console.WriteLine(e.InnerException.Message);
+                    if (e.InnerException != null)
+                    {
+                        Console.WriteLine(e.InnerException.Message);
+                    }
+
                     return -1;
                 }
             }
@@ -369,14 +377,20 @@ namespace MapDataProcessing
 
                 foreach (String entry in entries)
                 {
-                    if (AddKmlFiles(entry) != 0) return -1;
+                    if (AddKmlFiles(entry) != 0)
+                    {
+                        return -1;
+                    }
                 }
             }
             else
             {
                 if (String.Equals(Path.GetExtension(path), ".kml", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (AddKmlFile(path) != 0) return -1;
+                    if (AddKmlFile(path) != 0)
+                    {
+                        return -1;
+                    }
                 }
             }
 

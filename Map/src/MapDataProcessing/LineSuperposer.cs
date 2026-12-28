@@ -233,12 +233,35 @@ namespace MapDataProcessing
             int iY = (int)Math.Floor((double)_nY * (y - _yMin) / (_yMax - _yMin));
             int iZ = (int)Math.Floor((double)_nZ * (z - _zMin) / (_zMax - _zMin));
 
-            if (iX < 0) iX = 0;
-            if (iX >= _nX) iX = _nX - 1;
-            if (iY < 0) iY = 0;
-            if (iY >= _nY) iY = _nY - 1;
-            if (iZ < 0) iZ = 0;
-            if (iZ >= _nZ) iZ = _nZ - 1;
+            if (iX < 0)
+            {
+                iX = 0;
+            }
+
+            if (iX >= _nX)
+            {
+                iX = _nX - 1;
+            }
+
+            if (iY < 0)
+            {
+                iY = 0;
+            }
+
+            if (iY >= _nY)
+            {
+                iY = _nY - 1;
+            }
+
+            if (iZ < 0)
+            {
+                iZ = 0;
+            }
+
+            if (iZ >= _nZ)
+            {
+                iZ = _nZ - 1;
+            }
 
             return _nZ * (iX * _nY + iY) + iZ;
         }

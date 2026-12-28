@@ -119,7 +119,10 @@ namespace MapDataProcessing
                     dx = xP1 - xP2;
                     dy = yP1 - yP2;
                     double d2 = Math.Sqrt(dx * dx + dy * dy);
-                    if (d < d2) d2 = d;
+                    if (d < d2)
+                    {
+                        d2 = d;
+                    }
 
                     double cos = GetCos(xP1, yP1, xP2, yP2, x, y);
                     double q = d2 * 0.1 * (3.0 - cos);
@@ -145,7 +148,10 @@ namespace MapDataProcessing
                     dx = x - xN;
                     dy = y - yN;
                     double d2 = Math.Sqrt(dx * dx + dy * dy);
-                    if (d < d2) d2 = d;
+                    if (d < d2)
+                    {
+                        d2 = d;
+                    }
 
                     double cos = GetCos(x, y, xP1, yP1, xN, yN);
                     double q = d2 * 0.1 * (3.0 - cos);
@@ -216,12 +222,35 @@ namespace MapDataProcessing
 
         private void UpdateMinAndMax()
         {
-            if (_xMin == null || _x < _xMin) _xMin = _x;
-            if (_xMax == null || _x > _xMax) _xMax = _x;
-            if (_yMin == null || _y < _yMin) _yMin = _y;
-            if (_yMax == null || _y > _yMax) _yMax = _y;
-            if (_zMin == null || _z < _zMin) _zMin = _z;
-            if (_zMax == null || _z > _zMax) _zMax = _z;
+            if (_xMin == null || _x < _xMin)
+            {
+                _xMin = _x;
+            }
+
+            if (_xMax == null || _x > _xMax)
+            {
+                _xMax = _x;
+            }
+
+            if (_yMin == null || _y < _yMin)
+            {
+                _yMin = _y;
+            }
+
+            if (_yMax == null || _y > _yMax)
+            {
+                _yMax = _y;
+            }
+
+            if (_zMin == null || _z < _zMin)
+            {
+                _zMin = _z;
+            }
+
+            if (_zMax == null || _z > _zMax)
+            {
+                _zMax = _z;
+            }
         }
 
         internal int GetProjection(XmlProjectionEnum projection, out double pX, out double pY)

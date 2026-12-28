@@ -414,7 +414,10 @@ namespace MapDataProcessing
                     }
 
                     int namesOffset = 0;
-                    if (nameOffset.Count() != 0) namesOffset = GetIntArrayOffset(nameOffset);
+                    if (nameOffset.Count() != 0)
+                    {
+                        namesOffset = GetIntArrayOffset(nameOffset);
+                    }
 
                     string code2 = String.Format("{0}\n// {1}\n{2},{3}", _currentNameTranslationOffset == 0 ? "" : ",", _currentNameTranslationOffset, nameOffset.Count(), namesOffset);
                     Append("NameTranslations.cpp", code2);

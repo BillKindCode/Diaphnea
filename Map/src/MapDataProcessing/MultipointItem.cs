@@ -141,16 +141,35 @@ namespace MapDataProcessing
                     double x = info[4];
                     double y = -info[5];
 
-                    if (x < xMin) xMin = x;
-                    if (x > xMax) xMax = x;
-                    if (y < yMin) yMin = y;
-                    if (y > yMax) yMax = y;
+                    if (x < xMin)
+                    {
+                        xMin = x;
+                    }
+
+                    if (x > xMax)
+                    {
+                        xMax = x;
+                    }
+
+                    if (y < yMin)
+                    {
+                        yMin = y;
+                    }
+
+                    if (y > yMax)
+                    {
+                        yMax = y;
+                    }
                 }
 
                 lineList.Add(pointList);
             }
 
-            if (_generationCounter == 0) Console.Write("0%");
+            if (_generationCounter == 0)
+            {
+                Console.Write("0%");
+            }
+
             ++_generationCounter;
 
             CppOffset = codeGenerator.AddMultipointItem(xMin, xMax, yMin, yMax, _itemId.Value, itemName, lineList, Cap1Round, Cap2Round, _type);

@@ -184,7 +184,11 @@ namespace MapDataProcessing
                 foreach (KmlFileData path in _attachedPolygonPolygonKmlFileList)
                 {
                     PolygonPolygonPart part2 = PolygonPolygonPart.GetPart(path, Id);
-                    if (part2 == null) return -1;
+                    if (part2 == null)
+                    {
+                        return -1;
+                    }
+
                     attachCandidates.Add(part2);
                 }
 

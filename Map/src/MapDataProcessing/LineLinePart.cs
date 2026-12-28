@@ -84,7 +84,10 @@ namespace MapDataProcessing
 
         private int Smooth(MapData mapData, List<LineLinePart> path)
         {
-            if (_smoothed) return 0;
+            if (_smoothed)
+            {
+                return 0;
+            }
 
             int cycleStart = path.IndexOf(this);
             if (cycleStart >= 0)

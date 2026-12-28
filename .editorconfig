@@ -10,11 +10,13 @@ trim_trailing_whitespace = true
 insert_final_newline = true
 
 csharp_new_line_before_open_brace = all
+csharp_prefer_braces = true
 
 # Naming and formatting diagnostics
 
 dotnet_diagnostic.IDE1006.severity = warning
 dotnet_diagnostic.IDE0055.severity = warning
+dotnet_diagnostic.IDE0011.severity = warning
 
 # Accessibility modifiers
 

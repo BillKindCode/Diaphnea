@@ -27,13 +27,25 @@ namespace MapDataProcessing
 
         private static void AddFileMessage(XmlLogLevelEnum logLevel, string message)
         {
-            if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > FileLogLevel) return;
+            if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > FileLogLevel)
+            {
+                return;
+            }
 
             using (StreamWriter file = new StreamWriter(LogFileName, true))
             {
-                if (logLevel == XmlLogLevelEnum.ERROR) file.Write("Error: ");
-                else if (logLevel == XmlLogLevelEnum.WARNING) file.Write("Warning: ");
-                else file.Write("Message: ");
+                if (logLevel == XmlLogLevelEnum.ERROR)
+                {
+                    file.Write("Error: ");
+                }
+                else if (logLevel == XmlLogLevelEnum.WARNING)
+                {
+                    file.Write("Warning: ");
+                }
+                else
+                {
+                    file.Write("Message: ");
+                }
 
                 file.WriteLine(message);
             }
@@ -41,11 +53,23 @@ namespace MapDataProcessing
 
         private static void AddConsoleMessage(XmlLogLevelEnum logLevel, string message)
         {
-            if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > ConsoleLogLevel) return;
+            if (logLevel == XmlLogLevelEnum.NO_LOG || logLevel > ConsoleLogLevel)
+            {
+                return;
+            }
 
-            if (logLevel == XmlLogLevelEnum.ERROR) Console.Write("Error: ");
-            else if (logLevel == XmlLogLevelEnum.WARNING) Console.Write("Warning: ");
-            else Console.Write("Message: ");
+            if (logLevel == XmlLogLevelEnum.ERROR)
+            {
+                Console.Write("Error: ");
+            }
+            else if (logLevel == XmlLogLevelEnum.WARNING)
+            {
+                Console.Write("Warning: ");
+            }
+            else
+            {
+                Console.Write("Message: ");
+            }
 
             Console.WriteLine(message);
         }

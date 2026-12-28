@@ -111,7 +111,11 @@ namespace MapDataProcessing
 
             double nbSamplesD = sampleRatio * Math.Floor(length / (sampleLength1 * sampleRatio));
             double minNbSamplesD = (double)minMultiplicity * sampleRatio;
-            if (nbSamplesD < minNbSamplesD) nbSamplesD = minNbSamplesD;
+            if (nbSamplesD < minNbSamplesD)
+            {
+                nbSamplesD = minNbSamplesD;
+            }
+
             sampleLength1 = length / nbSamplesD;
             int nbSamples = (int)nbSamplesD;
 

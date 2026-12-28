@@ -218,10 +218,10 @@ namespace map_server
 
             /*Request* request = Request::createRequest(_commonData, tokenVector);
 
-            if (request != 0) request->execute();
+            if (request != 0) request->execute();*/
 
             delete[] req;
-            delete request;*/
+            //delete request;
         }
         catch (...)
         {

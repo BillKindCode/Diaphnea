@@ -67,7 +67,11 @@ namespace MapDataProcessing
                 List<string> lineList = new List<string>();
                 lineList.Add(name);
 
-                if (!_nameDictionary.ContainsKey(languageId)) _nameDictionary.Add(languageId, new List<List<string>>());
+                if (!_nameDictionary.ContainsKey(languageId))
+                {
+                    _nameDictionary.Add(languageId, new List<List<string>>());
+                }
+
                 _nameDictionary[languageId].Add(lineList);
             }
             else
@@ -172,11 +176,19 @@ namespace MapDataProcessing
         internal string GetInfoJson()
         {
             List<string> linkedElements1Array = new List<string>();
-            foreach (MapElement linkedElement in LinkedElements1) linkedElements1Array.Add(String.Format("\"{0}\"", linkedElement.Id));
+            foreach (MapElement linkedElement in LinkedElements1)
+            {
+                linkedElements1Array.Add(String.Format("\"{0}\"", linkedElement.Id));
+            }
+
             string linkedElements1 = String.Join(",", linkedElements1Array);
 
             List<string> linkedElements2Array = new List<string>();
-            foreach (MapElement linkedElement in LinkedElements2) linkedElements2Array.Add(String.Format("\"{0}\"", linkedElement.Id));
+            foreach (MapElement linkedElement in LinkedElements2)
+            {
+                linkedElements2Array.Add(String.Format("\"{0}\"", linkedElement.Id));
+            }
+
             string linkedElements2 = String.Join(",", linkedElements2Array);
 
             string tmp = String.Format("{{\"names\":{0},\"linkedElements1\":[{1}],\"linkedElements2\":[{2}],\"category\":{3}}}",
