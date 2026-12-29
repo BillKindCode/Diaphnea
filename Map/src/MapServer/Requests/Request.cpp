@@ -5,9 +5,9 @@
 #include "../MessageTypeEnum.h"
 #include "MapInfoRequest.h"
 #include "ElementInfoRequest.h"
-/*#include "ElementsInfoRequest.h"
-#include "ItemDataRequest.h"
-#include "RenderRequest.h"*/
+#include "ElementsInfoRequest.h"
+//#include "ItemDataRequest.h"
+//#include "RenderRequest.h"*/
 #include "../ErrorEnum.h"
 //#include "SvgCustomColor.h"
 
@@ -91,7 +91,7 @@ namespace map_server
 
                 return new ElementInfoRequest(commonData, tokenVector[0], tokenVector[1], tokenVector[4]);
             }
-            /*else if (requestType == map_server::ELEMENTS_INFO)
+            else if (requestType == map_server::ELEMENTS_INFO)
             {
                 if (tokenCount < 5)
                 {
@@ -108,9 +108,10 @@ namespace map_server
                 {
                     elementIds.push_back(tokenVector[i]);
                 }
+
                 return new ElementsInfoRequest(commonData, tokenVector[0], tokenVector[1], elementIds);
             }
-            else if (requestType == map_server::ITEM_DATA)
+            /*else if (requestType == map_server::ITEM_DATA)
             {
                 if (tokenCount < 6)
                 {

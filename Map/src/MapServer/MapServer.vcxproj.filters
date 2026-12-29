@@ -78,6 +78,9 @@
     <ClInclude Include="Data\CommonData.h">
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
+    <ClInclude Include="Requests\ElementsInfoRequest.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="map_server.cpp">
@@ -1699,6 +1702,9 @@
     </ClCompile>
     <ClCompile Include="Data\PolygonElement.cpp">
       <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\ElementsInfoRequest.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
