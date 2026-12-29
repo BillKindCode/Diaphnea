@@ -15,7 +15,7 @@ namespace map_server
         CommonData* const _commonData;
         const char* const _elementId;
 
-        void execute(void);
+        void execute(void) override;
 
     public:
         ElementInfoRequest(CommonData* commonData, const char* socketId, const char* requestId, const char* elementId) :

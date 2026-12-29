@@ -10,7 +10,7 @@ namespace map_server
     class MapInfoRequest : public Request
     {
     private:
-        void execute(void);
+        void execute(void) override;
 
     public:
         MapInfoRequest(const char* socketId, const char* requestId) :

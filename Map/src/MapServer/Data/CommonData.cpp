@@ -17,30 +17,30 @@ namespace map_server
         for (i = 0; i < pointElementCount; ++i)
         {
             int offset = 13 * i;
-            const char *id = reinterpret_cast<const char *>(strings) + pointElements[offset];
-            ElementInfo *info = new ElementInfo(map_server::POINT, offset);
-            _elementInfoMap.insert(std::pair<std::string, ElementInfo *>(id, info));
+            const char* id = reinterpret_cast<const char*>(strings) + pointElements[offset];
+            ElementInfo* info = new ElementInfo(map_server::POINT, offset);
+            _elementInfoMap.insert(std::pair<std::string, ElementInfo*>(id, info));
         }
 
         for (i = 0; i < lineElementCount; ++i)
         {
             int offset = 10 * i;
-            const char *id = reinterpret_cast<const char *>(strings) + lineElements[offset];
-            ElementInfo *info = new ElementInfo(map_server::LINE, offset);
-            _elementInfoMap.insert(std::pair<std::string, ElementInfo *>(id, info));
+            const char* id = reinterpret_cast<const char*>(strings) + lineElements[offset];
+            ElementInfo* info = new ElementInfo(map_server::LINE, offset);
+            _elementInfoMap.insert(std::pair<std::string, ElementInfo*>(id, info));
         }
 
         for (i = 0; i < polygonElementCount; ++i)
         {
             int offset = 13 * i;
-            const char *id = reinterpret_cast<const char *>(strings) + polygonElements[offset];
-            ElementInfo *info = new ElementInfo(map_server::POLYGON, offset);
-            _elementInfoMap.insert(std::pair<std::string, ElementInfo *>(id, info));
+            const char* id = reinterpret_cast<const char*>(strings) + polygonElements[offset];
+            ElementInfo* info = new ElementInfo(map_server::POLYGON, offset);
+            _elementInfoMap.insert(std::pair<std::string, ElementInfo*>(id, info));
         }
 
         for (i = 0; i < languageCount; ++i)
         {
-            const char *id = reinterpret_cast<const char *>(strings) + languageIds[i];
+            const char* id = reinterpret_cast<const char*>(strings) + languageIds[i];
             _languageIdMap.insert(std::pair<std::string, int>(id, i));
         }
     }
@@ -82,7 +82,7 @@ namespace map_server
         return PolygonElement::get(_lastElementOffset);
     }*/
 
-    const char* CommonData::getElementInfoJson(const std::string& elementId)
+    const char* CommonData::getElementInfoJson(const std::string& elementId) const
     {
         std::map<std::string, ElementInfo*>::const_iterator it = _elementInfoMap.find(elementId);
 

@@ -39,9 +39,6 @@
     <ClInclude Include="ThreadInfo.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Data\CommonData.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Data\ElementInfo.h">
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
@@ -76,6 +73,9 @@
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
     <ClInclude Include="Data\PolygonElement.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\CommonData.h">
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
   </ItemGroup>
