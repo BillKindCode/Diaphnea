@@ -7,4 +7,5 @@
   <Project Path="src/MapDataProcessing/MapDataProcessing.csproj" />
   <Project Path="src/MapServer/MapServer.vcxproj" Id="d1fd6721-58f1-4738-86ce-daeb03cb2d22" />
   <Project Path="tests/MapDataProcessing.Tests/MapDataProcessing.Tests.csproj" Id="ac1d4fa4-6abf-47f6-85f6-50a68674d01f" />
+  <Project Path="tests/MapServer.Tests/MapServer.Tests.csproj" Id="4fa93821-9d7f-42a2-a426-7810ad250b31" />
 </Solution>
