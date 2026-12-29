@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
 <mapData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="../../../../src/MapDataProcessing/XmlMapData.xsd">
 
@@ -18,7 +22,7 @@
       <language id="fr" name="Français"/>
     </languageList>
     <mapName>
-      <name language="fr" text="Test"/>
+      <name language="fr" text="Map2"/>
     </mapName>
   </parameters>
 

@@ -1,35 +1,14 @@
-﻿using System.Diagnostics;
+﻿// SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-License-Identifier: AGPL-3.0-only
+
+using System.Diagnostics;
 using System.Xml.Linq;
 
 namespace MapDataProcessing.Tests
 {
-    [TestClass]
-    public sealed class LogginTests
+    internal static class MapDataProcessingRunner
     {
-        [TestMethod]
-        public void CustomLogFileIsClearedBeforeProcessing()
-        {
-            string testDir = Directory.CreateTempSubdirectory("MapDataProcessing-").FullName;
-
-            try
-            {
-                string logPath = Path.Combine(testDir, "custom_log.txt");
-                File.WriteAllText(logPath, "Previous execution\n");
-
-                Assert.AreEqual(0, RunMapDataProcessing(testDir, TimeSpan.FromSeconds(20), ("Map1", "custom_log.txt")));
-
-                string log = File.ReadAllText(logPath);
-
-                StringAssert.Contains(log, "Creating elements...");
-                Assert.DoesNotContain("Previous execution", log, StringComparison.Ordinal);
-            }
-            finally
-            {
-                Directory.Delete(testDir, true);
-            }
-        }
-
-        private static int RunMapDataProcessing(string testDir, TimeSpan timeout, params (string MapName, string LogFileName)[] maps)
+        internal static int Run(string testDir, TimeSpan timeout, params (string MapName, string LogFileName)[] maps)
         {
             string mapDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
             string sourceDir = Path.Combine(mapDir, "src", "MapDataProcessing");

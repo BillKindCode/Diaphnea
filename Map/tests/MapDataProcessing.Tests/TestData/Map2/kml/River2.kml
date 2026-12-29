@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Placemark>
     <LineString>
       <coordinates>
-        10,1,0
-        10.2,1.2,0
-        10.4,1.4,0
+        11,2,0
+        11.2,2.2,0
+        11.4,2.4,0
       </coordinates>
     </LineString>
   </Placemark>
