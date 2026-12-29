@@ -10,6 +10,16 @@ namespace MapDataProcessing.Tests
     {
         internal static int Run(string testDir, TimeSpan timeout, params (string MapName, string LogFileName)[] maps)
         {
+            return Run(false, testDir, timeout, maps);
+        }
+
+        internal static int RunRealMaps(string testDir, TimeSpan timeout, params (string MapName, string LogFileName)[] maps)
+        {
+            return Run(true, testDir, timeout, maps);
+        }
+
+        private static int Run(bool useRealData, string testDir, TimeSpan timeout, params (string MapName, string LogFileName)[] maps)
+        {
             string mapDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
             string sourceDir = Path.Combine(mapDir, "src", "MapDataProcessing");
             string configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
@@ -25,16 +35,26 @@ namespace MapDataProcessing.Tests
 
             foreach ((string mapName, string logFileName) in maps)
             {
-                string dataDir = Path.Combine(mapDir, "tests", "MapDataProcessing.Tests", "TestData", mapName);
+                string dataDir = useRealData ? Path.Combine(mapDir, "data") : Path.Combine(mapDir, "tests", "MapDataProcessing.Tests", "TestData", mapName);
 
                 string mapTestDir = Path.Combine(testDir, mapName);
+                Directory.CreateDirectory(mapTestDir);
 
-                string kmlDir = Path.Combine(mapTestDir, "kml");
-                Directory.CreateDirectory(kmlDir);
+                string kmlDir;
 
-                foreach (string file in Directory.GetFiles(Path.Combine(dataDir, "kml"), "*.kml"))
+                if (useRealData)
                 {
-                    File.Copy(file, Path.Combine(kmlDir, Path.GetFileName(file)));
+                    kmlDir = Path.Combine(dataDir, "kml", mapName);
+                }
+                else
+                {
+                    kmlDir = Path.Combine(mapTestDir, "kml");
+                    Directory.CreateDirectory(kmlDir);
+
+                    foreach (string file in Directory.GetFiles(Path.Combine(dataDir, "kml"), "*.kml"))
+                    {
+                        File.Copy(file, Path.Combine(kmlDir, Path.GetFileName(file)));
+                    }
                 }
 
                 string xmlFileName = $"MapData_{mapName}.xml";
@@ -55,7 +75,14 @@ namespace MapDataProcessing.Tests
 
                 foreach (XElement resolution in root.Element("resolutionList")!.Elements("resolution"))
                 {
-                    resolution.SetAttributeValue("outputDir", Path.Combine(mapTestDir, resolution.Attribute("outputDir")!.Value));
+                    string outputDir = resolution.Attribute("outputDir")!.Value;
+
+                    if (useRealData)
+                    {
+                        outputDir = Path.Combine("generated", "InfoKml", mapName, Path.GetFileName(outputDir));
+                    }
+
+                    resolution.SetAttributeValue("outputDir", Path.Combine(mapTestDir, outputDir));
                 }
 
                 string xmlPath = Path.Combine(mapTestDir, xmlFileName);
