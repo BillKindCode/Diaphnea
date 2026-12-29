@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mapData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../../../src/MapDataProcessing/XmlMapData.xsd">
+
+  <parameters mapId="_Map2" logFileName="custom_log.txt"
+              fileLogLevel="MESSAGE" consoleLogLevel="MESSAGE"
+              databaseName="test"
+              kmlDir="kml"
+              maxConnectionDistanceInKm="2.0"
+              superposingThreshold="0.4"
+              linePointLinkThreshold="1.5"
+              projection="ORTHOGRAPHIC"
+              zoomMinDistance="35" zoomMaxDistance="3000"
+              resolutionThreshold="5.0"
+              sizeParameter1="1.25" sizeParameter2="0.5"
+              cppGenerationDir="generated/cpp">
+    <languageList>
+      <language id="fr" name="Français"/>
+    </languageList>
+    <mapName>
+      <name language="fr" text="Test"/>
+    </mapName>
+  </parameters>
+
+  <resolutionList>
+    <resolution outputDir="generated/kml"
+                sampleLength1="1.0" sampleRatio="3"
+                smoothingWidth="3"/>
+  </resolutionList>
+
+  <lookList>
+    <polygonLookList1/>
+    <polygonLookList2/>
+
+    <lineLookList>
+      <lineLook id="ll_River"
+                lineZIndex="1"
+                lineAlpha="255" lineRed="0"
+                lineGreen="0" lineBlue="255" lineSize="2.0"
+                textAlpha="255" textRed="0"
+                textGreen="0" textBlue="0" textSize="20">
+        <name>
+          <name language="fr" text="Cours d'eau"/>
+        </name>
+      </lineLook>
+    </lineLookList>
+
+    <pointLookList>
+      <pointLook id="tl_Point"
+                 pointZIndex="1"
+                 pointAlpha="255" pointRed="0"
+                 pointGreen="0" pointBlue="0" pointSize="2.0"
+                 textAlpha="255" textRed="0"
+                 textGreen="0" textBlue="0" textSize="20">
+        <name>
+          <name language="fr" text="Point"/>
+        </name>
+      </pointLook>
+    </pointLookList>
+
+    <nameSuffixes>
+      <text>
+        <name language="fr" text=" - Texte"/>
+      </text>
+      <fill>
+        <name language="fr" text=" - Fond"/>
+      </fill>
+      <stroke>
+        <name language="fr" text=" - Contour"/>
+      </stroke>
+    </nameSuffixes>
+  </lookList>
+
+  <categoryList>
+    <category id="ca_Rivers" importance="1.0" framingLevel="1">
+      <name>
+        <name language="fr" text="Cours d'eau"/>
+      </name>
+    </category>
+  </categoryList>
+
+  <elementList>
+    <polygonElementList/>
+
+    <lineElementList>
+      <lineElement id="e_River2" category="ca_Rivers" importance="1.0">
+        <name>
+          <name language="fr" text="Rivière"/>
+        </name>
+        <looks>
+          <look id="ll_River"/>
+        </looks>
+        <attachmentList/>
+      </lineElement>
+    </lineElementList>
+
+    <pointElementList/>
+  </elementList>
+
+</mapData>
