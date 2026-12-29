@@ -17,7 +17,7 @@ namespace map_server
         CommonData* const _commonData;
         const std::vector<const char*> _elementIds;
 
-        void execute(void);
+        void execute(void) override;
 
     public:
         ElementsInfoRequest(CommonData* commonData, const char* socketId, const char* requestId, const std::vector<const char*>& elementIds) :

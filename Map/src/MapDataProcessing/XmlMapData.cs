@@ -105,8 +105,6 @@ public partial class XmlParameters {
     
     private XmlLogLevelEnum consoleLogLevelField;
     
-    private string databaseNameField;
-    
     private string kmlDirField;
     
     private double maxConnectionDistanceInKmField;
@@ -194,17 +192,6 @@ public partial class XmlParameters {
         }
         set {
             this.consoleLogLevelField = value;
-        }
-    }
-    
-    /// <remarks/>
-    [System.Xml.Serialization.XmlAttributeAttribute()]
-    public string databaseName {
-        get {
-            return this.databaseNameField;
-        }
-        set {
-            this.databaseNameField = value;
         }
     }
     

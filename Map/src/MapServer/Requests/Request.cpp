@@ -7,7 +7,7 @@
 #include "ElementInfoRequest.h"
 #include "ElementsInfoRequest.h"
 //#include "ItemDataRequest.h"
-//#include "RenderRequest.h"*/
+//#include "RenderRequest.h"
 #include "../ErrorEnum.h"
 //#include "SvgCustomColor.h"
 

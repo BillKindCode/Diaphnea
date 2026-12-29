@@ -8,7 +8,6 @@
 
   <parameters mapId="_Map1" logFileName="custom_log.txt"
               fileLogLevel="MESSAGE" consoleLogLevel="MESSAGE"
-              databaseName="test"
               kmlDir="kml"
               maxConnectionDistanceInKm="2.0"
               superposingThreshold="0.4"

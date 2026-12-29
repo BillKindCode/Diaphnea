@@ -32,16 +32,14 @@ namespace map_server
             std::string info = "[";
             for (i = 0; i < n; ++i)
             {
-                info += infoVector[i];
-                if (i != n - 1)
+                if (i != 0)
                 {
                     info += ",";
                 }
-                else
-                {
-                    info += "]";
-                }
+
+                info += infoVector[i];
             }
+            info += "]";
 
             _coutMutexPtr->lock();
             std::cout << _socketId << " " << _requestId << " " << map_server::ELEMENTS_INFO << " " << info << std::endl;
