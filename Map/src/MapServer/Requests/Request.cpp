@@ -4,8 +4,8 @@
 #include "Request.h"
 #include "../MessageTypeEnum.h"
 #include "MapInfoRequest.h"
-/*#include "ElementInfoRequest.h"
-#include "ElementsInfoRequest.h"
+#include "ElementInfoRequest.h"
+/*#include "ElementsInfoRequest.h"
 #include "ItemDataRequest.h"
 #include "RenderRequest.h"*/
 #include "../ErrorEnum.h"
@@ -40,6 +40,7 @@ namespace map_server
             {
                 std::cout << tokenVector[0] << " " << tokenVector[1] << " " << map_server::ERROR_ << " {\"error\":" << map_server::NO_REQUEST_TYPE << ",\"message\":\"No Request type\"}" << std::endl;
             }
+
             _coutMutexPtr->unlock();
 
             return 0;
@@ -74,9 +75,10 @@ namespace map_server
                     _coutMutexPtr->unlock();
                     return 0;
                 }
+
                 return new MapInfoRequest(tokenVector[0], tokenVector[1]);
             }
-            /*else if (requestType == map_server::ELEMENT_INFO)
+            else if (requestType == map_server::ELEMENT_INFO)
             {
                 if (tokenCount < 5)
                 {
@@ -86,9 +88,10 @@ namespace map_server
                     _coutMutexPtr->unlock();
                     return 0;
                 }
+
                 return new ElementInfoRequest(commonData, tokenVector[0], tokenVector[1], tokenVector[4]);
             }
-            else if (requestType == map_server::ELEMENTS_INFO)
+            /*else if (requestType == map_server::ELEMENTS_INFO)
             {
                 if (tokenCount < 5)
                 {

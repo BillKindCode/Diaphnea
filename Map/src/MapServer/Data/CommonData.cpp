@@ -3,17 +3,17 @@
 
 #include "CommonData.h"
 #include "ElementInfo.h"
-/*#include "MapData.h"
+//#include "MapData.h"
 #include "PointElement.h"
 #include "LineElement.h"
-#include "PolygonElement.h"*/
+#include "PolygonElement.h"
 
 namespace map_server
 {
     CommonData::CommonData(void) :
         _lastElementOffset(0)
     {
-        /*int i;
+        int i;
         for (i = 0; i < pointElementCount; ++i)
         {
             int offset = 13 * i;
@@ -42,7 +42,7 @@ namespace map_server
         {
             const char *id = reinterpret_cast<const char *>(strings) + languageIds[i];
             _languageIdMap.insert(std::pair<std::string, int>(id, i));
-        }*/
+        }
     }
 
     CommonData::~CommonData()
@@ -80,29 +80,42 @@ namespace map_server
     const PolygonElement *CommonData::getLastElementAsPolygon(void) const
     {
         return PolygonElement::get(_lastElementOffset);
-    }
+    }*/
 
-    const char *CommonData::getElementInfoJson(const std::string& elementId)
+    const char* CommonData::getElementInfoJson(const std::string& elementId)
     {
-        std::map<std::string, ElementInfo *>::const_iterator it = _elementInfoMap.find(elementId);
+        std::map<std::string, ElementInfo*>::const_iterator it = _elementInfoMap.find(elementId);
 
         if (it != _elementInfoMap.end())
         {
             int elementOffset = (*it).second->getOffset();
             ElementTypeEnum elementType = (*it).second->getType();
 
-            if (elementType == map_server::POINT) return PointElement::get(elementOffset)->getInfoJson();
-            else if (elementType == map_server::LINE) return LineElement::get(elementOffset)->getInfoJson();
-            else if (elementType == map_server::POLYGON) return PolygonElement::get(elementOffset)->getInfoJson();
+            if (elementType == map_server::POINT)
+            {
+                return PointElement::get(elementOffset)->getInfoJson();
+            }
+            else if (elementType == map_server::LINE)
+            {
+                return LineElement::get(elementOffset)->getInfoJson();
+            }
+            else if (elementType == map_server::POLYGON)
+            {
+                return PolygonElement::get(elementOffset)->getInfoJson();
+            }
         }
 
         return 0;
     }
 
-    int CommonData::getLanguageIndex(const std::string& languageId) const
+    /*int CommonData::getLanguageIndex(const std::string& languageId) const
     {
         std::map<std::string, int>::const_iterator it = _languageIdMap.find(languageId);
-        if (it != _languageIdMap.end()) return (*it).second;
+        if (it != _languageIdMap.end())
+        {
+            return (*it).second;
+        }
         return -1;
-    }*/
+    }
+    */
 }

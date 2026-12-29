@@ -66,6 +66,18 @@
     <ClInclude Include="Data\MapData.h">
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
+    <ClInclude Include="Requests\ElementInfoRequest.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\PointElement.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\LineElement.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\PolygonElement.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="map_server.cpp">
@@ -1675,6 +1687,18 @@
     </ClCompile>
     <ClCompile Include="Requests\MapInfoRequest.cpp">
       <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\ElementInfoRequest.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\PointElement.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\LineElement.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\PolygonElement.cpp">
+      <Filter>Fichiers sources\Data</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

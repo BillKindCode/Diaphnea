@@ -37,10 +37,10 @@ namespace map_server
         /*ElementTypeEnum getElementType(const std::string& elementId);
         const PointElement *getLastElementAsPoint(void) const;
         const LineElement *getLastElementAsLine(void) const;
-        const PolygonElement *getLastElementAsPolygon(void) const;
+        const PolygonElement *getLastElementAsPolygon(void) const;*/
 
-        const char *getElementInfoJson(const std::string& elementId);
+        const char* getElementInfoJson(const std::string& elementId);
 
-        int getLanguageIndex(const std::string& languageId) const;*/
+        //int getLanguageIndex(const std::string& languageId) const;
     };
 }

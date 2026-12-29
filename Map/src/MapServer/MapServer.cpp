@@ -222,7 +222,7 @@ namespace map_server
             {
                 request->execute();
             }
-            
+
             delete request;
             delete[] req;
         }
