@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 
 namespace MapServer.Tests
@@ -50,6 +51,34 @@ namespace MapServer.Tests
                     process.WaitForExit();
                 }
             }
+        }
+
+        internal static async Task<string> GetResponseJson(string requestBody, string expectedMessageType, int seed)
+        {
+            Random random = new Random(seed);
+
+            string socketId = random.Next(1, int.MaxValue).ToString(CultureInfo.InvariantCulture);
+            string requestId = random.Next(1, int.MaxValue).ToString(CultureInfo.InvariantCulture);
+            string request = $"{socketId} {requestId} {requestBody}";
+
+            string response = await MapServerRunner.Run(request, TimeSpan.FromSeconds(10));
+
+            string[] parts = response.Split(' ', 4);
+
+            Assert.AreEqual(4, parts.Length);
+            Assert.AreEqual(socketId, parts[0]);
+            Assert.AreEqual(requestId, parts[1]);
+            Assert.AreEqual(expectedMessageType, parts[2]);
+
+            return parts[3];
+        }
+
+        internal static string ReadElementInfoReference(string elementId)
+        {
+            string mapDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../.."));
+            string referencePath = Path.Combine(mapDir, "tests", "MapServer.Tests", "ReferenceResponses", $"ElementInfo.France.{elementId}.json");
+
+            return File.ReadAllText(referencePath);
         }
     }
 }
