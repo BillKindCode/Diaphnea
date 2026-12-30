@@ -6,13 +6,13 @@
 #include "../Data/PointElement.h"
 #include "../Data/LineElement.h"
 #include "../Data/PolygonElement.h"
-//#include "MultipointItem.h"
+#include "../Data/MultipointItem.h"
 #include "../Data/CommonData.h"
 #include "../Data/PointItem.h"
-//#include "FilledPolygonItem.h"
-//#include "LineItem.h"
+#include "../Data/FilledPolygonItem.h"
+#include "../Data/LineItem.h"
 //#include "TextDisplayer.h"
-//#include "RepulsiveCenter.h"
+#include "../TextDisplayer/RepulsiveCenter.h"
 //#include "PointList.h"
 //#include "NameTranslation.h"
 //#include "TextInfo.h"
@@ -53,14 +53,14 @@ namespace map_server
         bool createSvg = (strcmp(_socketId, "svg") == 0);
 
         std::map<int, PointItem*> pointItems;
-        /*std::map<int, LineItem *> lineItems;
-        std::map<int, FilledPolygonItem *> filledPolygonItems;
-        std::vector<MapItem *> itemVector;
+        std::map<int, LineItem*> lineItems;
+        std::map<int, FilledPolygonItem*> filledPolygonItems;
+        std::vector<MapItem*> itemVector;
         std::set<std::string> coveredElementSet;
 
         int languageIndex = _commonData->getLanguageIndex(_languageId);
 
-        unsigned int i, n = _elementIds.size();
+        std::size_t i, n = _elementIds.size();
         for (i = 0; i < n; ++i)
         {
             std::string elementId = _elementIds[i];
@@ -70,70 +70,79 @@ namespace map_server
 
             if (elementType == map_server::POINT)
             {
-                const PointElement *pointElement = _commonData->getLastElementAsPoint();
+                const PointElement* pointElement = _commonData->getLastElementAsPoint();
                 _commonData->unlock();
 
-                std::map<int, PointItem *>::iterator pointItemIt = pointItems.find(pointElement->getItemId());
+                std::map<int, PointItem*>::iterator pointItemIt = pointItems.find(pointElement->getItemId());
                 if (pointItemIt == pointItems.end())
                 {
-                    const NameTranslation *name = 0;
-                    if (languageIndex != -1) name = pointElement->getTranslation(languageIndex);
+                    const NameTranslation* name = 0;
+                    if (languageIndex != -1)
+                    {
+                        name = pointElement->getTranslation(languageIndex);
+                    }
 
-                    PointItem *item = new PointItem(pointElement, name, pointElement->getLook(_lookIndex));
-                    pointItems.insert(std::pair<int, PointItem *>(pointElement->getItemId(), item));
+                    PointItem* item = new PointItem(pointElement, name, pointElement->getLook(_lookIndex));
+                    pointItems.insert(std::pair<int, PointItem*>(pointElement->getItemId(), item));
                     itemVector.push_back(item);
                 }
             }
             else if (elementType == map_server::LINE)
             {
-                const LineElement *lineElement = _commonData->getLastElementAsLine();
+                const LineElement* lineElement = _commonData->getLastElementAsLine();
                 _commonData->unlock();
 
                 int j, m = lineElement->getItemCount();
                 for (j = 0; j < m; ++j)
                 {
-                    const MultipointItem *multipointItem = lineElement->getItem(j);
+                    const MultipointItem* multipointItem = lineElement->getItem(j);
 
-                    std::map<int, LineItem *>::iterator lineItemIt = lineItems.find(multipointItem->getItemId());
+                    std::map<int, LineItem*>::iterator lineItemIt = lineItems.find(multipointItem->getItemId());
                     if (lineItemIt == lineItems.end())
                     {
-                        const NameTranslation *name = 0;
-                        if (languageIndex != -1) name = lineElement->getTranslation(languageIndex);
+                        const NameTranslation* name = 0;
+                        if (languageIndex != -1)
+                        {
+                            name = lineElement->getTranslation(languageIndex);
+                        }
 
-                        LineItem *lineItem = new LineItem(lineElement, name, multipointItem, lineElement->getLook(_lookIndex));
-                        lineItems.insert(std::pair<int, LineItem *>(multipointItem->getItemId(), lineItem));
+                        LineItem* lineItem = new LineItem(lineElement, name, multipointItem, lineElement->getLook(_lookIndex));
+                        lineItems.insert(std::pair<int, LineItem*>(multipointItem->getItemId(), lineItem));
                         itemVector.push_back(lineItem);
                     }
                 }
             }
             else if (elementType == map_server::POLYGON)
             {
-                const PolygonElement *polygonElement = _commonData->getLastElementAsPolygon();
+                const PolygonElement* polygonElement = _commonData->getLastElementAsPolygon();
                 _commonData->unlock();
 
-                const MultipointItem *contourItem = polygonElement->getContour();
+                const MultipointItem* contourItem = polygonElement->getContour();
 
-                std::map<int, FilledPolygonItem *>::iterator filledPolygonItemIt = filledPolygonItems.find(contourItem->getItemId());
+                std::map<int, FilledPolygonItem*>::iterator filledPolygonItemIt = filledPolygonItems.find(contourItem->getItemId());
                 if (filledPolygonItemIt == filledPolygonItems.end())
                 {
-                    const NameTranslation *name = 0;
-                    if (languageIndex != -1) name = polygonElement->getTranslation(languageIndex);
+                    const NameTranslation* name = 0;
+                    if (languageIndex != -1)
+                    {
+                        name = polygonElement->getTranslation(languageIndex);
+                    }
 
-                    FilledPolygonItem *filledPolygonItem = new FilledPolygonItem(polygonElement, name, contourItem, polygonElement->getLook(_lookIndex));
-                    filledPolygonItems.insert(std::pair<int, FilledPolygonItem *>(contourItem->getItemId(), filledPolygonItem));
+                    FilledPolygonItem* filledPolygonItem = new FilledPolygonItem(polygonElement, name, contourItem, polygonElement->getLook(_lookIndex));
+                    filledPolygonItems.insert(std::pair<int, FilledPolygonItem*>(contourItem->getItemId(), filledPolygonItem));
                     itemVector.push_back(filledPolygonItem);
                 }
 
                 int j, m = polygonElement->getItemCount();
                 for (j = 0; j < m; ++j)
                 {
-                    const MultipointItem *item = polygonElement->getItem(j);
+                    const MultipointItem* item = polygonElement->getItem(j);
 
-                    std::map<int, LineItem *>::iterator lineItemIt = lineItems.find(item->getItemId());
+                    std::map<int, LineItem*>::iterator lineItemIt = lineItems.find(item->getItemId());
                     if (lineItemIt == lineItems.end())
                     {
-                        LineItem *lineItem = new LineItem(item, polygonElement->getLook(_lookIndex));
-                        lineItems.insert(std::pair<int, LineItem *>(item->getItemId(), lineItem));
+                        LineItem* lineItem = new LineItem(item, polygonElement->getLook(_lookIndex));
+                        lineItems.insert(std::pair<int, LineItem*>(item->getItemId(), lineItem));
                         itemVector.push_back(lineItem);
                     }
                     else
@@ -143,20 +152,23 @@ namespace map_server
                 }
 
                 m = polygonElement->getCoveredElementCount();
-                for (j = 0; j < m; ++j) coveredElementSet.insert(polygonElement->getCoveredElement(j));
+                for (j = 0; j < m; ++j)
+                {
+                    coveredElementSet.insert(polygonElement->getCoveredElement(j));
+                }
             }
             else if (elementId == "#test")
             {
                 _commonData->unlock();
                 _testMode = true;
             }
-            // Disable potential image creation, because it's only a developement/debug/test feature.
+            // Disable potential image creation, because it's only a development/debug/test feature.
             // Moreover, this  feature requires a significant calculation time that could overload the server if used in production.
-            //else if (elementId == "#img")
-            //{
-            //    _commonData->unlock();
-            //    _createPotentialImage = true;
-            //}
+            else if (elementId == "#img")
+            {
+                _commonData->unlock();
+                _createPotentialImage = true;
+            }
             else
             {
                 _commonData->unlock();
@@ -183,7 +195,7 @@ namespace map_server
 
                 for (i = 0; i < n; ++i)
                 {
-                    MapItem *item = itemVector[i];
+                    MapItem* item = itemVector[i];
 
                     int framingLevel = 0;
                     if (item->getFramingLevel() != -1 && _framingExceptions.find(item->getElementId()) == _framingExceptions.end())
@@ -193,19 +205,43 @@ namespace map_server
 
                     if (framingLevel >= _framingLevel)
                     {
-                        if (item->getXMin() < xMin) xMin = item->getXMin();
-                        if (item->getXMax() > xMax) xMax = item->getXMax();
-                        if (item->getYMin() < yMin) yMin = item->getYMin();
-                        if (item->getYMax() > yMax) yMax = item->getYMax();
+                        if (item->getXMin() < xMin)
+                        {
+                            xMin = item->getXMin();
+                        }
+                        if (item->getXMax() > xMax)
+                        {
+                            xMax = item->getXMax();
+                        }
+                        if (item->getYMin() < yMin)
+                        {
+                            yMin = item->getYMin();
+                        }
+                        if (item->getYMax() > yMax)
+                        {
+                            yMax = item->getYMax();
+                        }
                         minMaxSet = true;
                     }
 
                     if (!minMaxSet)
                     {
-                        if (item->getXMin() < xMin0) xMin0 = item->getXMin();
-                        if (item->getXMax() > xMax0) xMax0 = item->getXMax();
-                        if (item->getYMin() < yMin0) yMin0 = item->getYMin();
-                        if (item->getYMax() > yMax0) yMax0 = item->getYMax();
+                        if (item->getXMin() < xMin0)
+                        {
+                            xMin0 = item->getXMin();
+                        }
+                        if (item->getXMax() > xMax0)
+                        {
+                            xMax0 = item->getXMax();
+                        }
+                        if (item->getYMin() < yMin0)
+                        {
+                            yMin0 = item->getYMin();
+                        }
+                        if (item->getYMax() > yMax0)
+                        {
+                            yMax0 = item->getYMax();
+                        }
                     }
                 }
 
@@ -221,8 +257,14 @@ namespace map_server
                 _yFocus = 0.5 * (yMin + yMax);
                 double geoWidth = 1.15 * (xMax - xMin);
                 double geoHeight = 1.15 * (yMax - yMin);
-                if (geoWidth <= 0) geoWidth = 1.0;
-                if (geoHeight <= 0) geoHeight = 1.0;
+                if (geoWidth <= 0)
+                {
+                    geoWidth = 1.0;
+                }
+                if (geoHeight <= 0)
+                {
+                    geoHeight = 1.0;
+                }
                 double geoSize;
 
                 if (geoWidth * _heightInPixels > geoHeight * _widthInPixels)
@@ -236,8 +278,14 @@ namespace map_server
                     geoSize = geoHeight * sqrt(1.0 + a * a);
                 }
 
-                if (geoSize < zoomMinDistance) geoSize = zoomMinDistance;
-                if (geoSize > zoomMaxDistance) geoSize = zoomMaxDistance;
+                if (geoSize < zoomMinDistance)
+                {
+                    geoSize = zoomMinDistance;
+                }
+                if (geoSize > zoomMaxDistance)
+                {
+                    geoSize = zoomMaxDistance;
+                }
 
                 _scale = sqrt(_widthInPixels * _widthInPixels + _heightInPixels * _heightInPixels) / geoSize;
             }
@@ -246,7 +294,10 @@ namespace map_server
             int resolutionIndex;
             for (resolutionIndex = sampleLengthCount - 1; resolutionIndex > 0; --resolutionIndex)
             {
-                if (wantedLength > sampleLengths[resolutionIndex]) break;
+                if (wantedLength > sampleLengths[resolutionIndex])
+                {
+                    break;
+                }
             }
 
             const double r = 0.6;
@@ -257,11 +308,11 @@ namespace map_server
             yMin = _yFocus - dy;
             yMax = _yFocus + dy;
 
-            std::vector<MapItem *> itemVector2;
+            std::vector<MapItem*> itemVector2;
 
             for (i = 0; i < n; ++i)
             {
-                MapItem *item = itemVector[i];
+                MapItem* item = itemVector[i];
                 if (item->getXMax() >= xMin && item->getXMin() <= xMax && item->getYMax() >= yMin && item->getYMin() <= yMax)
                 {
                     itemVector2.push_back(item);
@@ -279,27 +330,40 @@ namespace map_server
 
             std::stringstream response;
 
-            if (createSvg) _svgCreator = new SvgCreator(_widthInPixels, _heightInPixels, _scale, sizeFactor, _xFocus, _yFocus, _socketId, _requestId, &_customColorMap);
-            else response << _socketId << " " << _requestId << " " << map_server::RENDER << " {\"items\":[";
+            if (createSvg)
+            {
+                //_svgCreator = new SvgCreator(_widthInPixels, _heightInPixels, _scale, sizeFactor, _xFocus, _yFocus, _socketId, _requestId, &_customColorMap);
+            }
+            else
+            {
+                response << _socketId << " " << _requestId << " " << map_server::RENDER << " {\"items\":[";
+            }
 
-            std::map<std::string, std::vector<LineItem *> > lineItemAssociationMap;
+            std::map<std::string, std::vector<LineItem*>> lineItemAssociationMap;
 
             n = itemVector2.size();
             for (i = 0; i < n; ++i)
             {
-                MapItem *item = itemVector2[i];
+                MapItem* item = itemVector2[i];
 
                 if (_svgCreator == 0)
                 {
-                    if (i != 0) response << ",";
+                    if (i != 0)
+                    {
+                        response << ",";
+                    }
                     response << "[" << item->getItemId() << "," << item->getElementLookId();
-                    if (item->hasResolution()) response << "," << resolutionIndex;
+                    if (item->hasResolution())
+                    {
+                        response << "," << resolutionIndex;
+                    }
+
                     response << "]";
                 }
                 else
                 {
-                    SvgItemInfo *svgItemInfo = new SvgItemInfo(item, resolutionIndex);
-                    _svgCreator->addInfo(item->getZIndex(), svgItemInfo);
+                    //SvgItemInfo* svgItemInfo = new SvgItemInfo(item, resolutionIndex);
+                    //_svgCreator->addInfo(item->getZIndex(), svgItemInfo);
                 }
 
                 if (languageIndex != -1 && coveredElementSet.find(item->getElementId()) == coveredElementSet.end() &&
@@ -307,16 +371,16 @@ namespace map_server
                 {
                     _itemVector3.push_back(item);
 
-                    LineItem *lineItem = dynamic_cast<LineItem *>(item);
+                    LineItem* lineItem = dynamic_cast<LineItem*>(item);
                     if (lineItem != 0)
                     {
                         std::string elementId = lineItem->getElementId();
                         if (!elementId.empty())
                         {
-                            std::map<std::string, std::vector<LineItem *> >::iterator elementIt = lineItemAssociationMap.find(elementId);
+                            std::map<std::string, std::vector<LineItem*>>::iterator elementIt = lineItemAssociationMap.find(elementId);
                             if (elementIt == lineItemAssociationMap.end())
                             {
-                                elementIt = lineItemAssociationMap.insert(std::pair<std::string, std::vector<LineItem *> >(elementId, std::vector<LineItem *>())).first;
+                                elementIt = lineItemAssociationMap.insert(std::pair<std::string, std::vector<LineItem*>>(elementId, std::vector<LineItem*>())).first;
                             }
 
                             (*elementIt).second.push_back(lineItem);
@@ -329,7 +393,7 @@ namespace map_server
                     {
                         std::stringstream delResponse;
                         delResponse << _socketId << " " << _requestId << " " << map_server::REMOVE_TEXT
-                            << " {\"e\":\"" << item->getElementId() << "\"}";
+                                    << " {\"e\":\"" << item->getElementId() << "\"}";
 
                         _coutMutexPtr->lock();
                         std::cout << delResponse.str() << std::endl;
@@ -344,7 +408,7 @@ namespace map_server
                          << ",\"scale\":" << _scale << "}";
             }
 
-            std::map<std::string, std::vector<LineItem *> >::iterator elementIt = lineItemAssociationMap.begin();
+            std::map<std::string, std::vector<LineItem*>>::iterator elementIt = lineItemAssociationMap.begin();
             for (; elementIt != lineItemAssociationMap.end(); ++elementIt)
             {
                 (*elementIt).second[0]->setAssociatedLineVector((*elementIt).second);
@@ -365,44 +429,50 @@ namespace map_server
             {
                 _coutMutexPtr->lock();
                 std::cout << _socketId << " " << _requestId << " " << map_server::ERROR_ << " {\"error\":" << map_server::UNKNOWN_ID
-                    << ",\"message\":\"Unknown language id ('" << _languageId << "') in RENDER request\"}" << std::endl;
+                          << ",\"message\":\"Unknown language id ('" << _languageId << "') in RENDER request\"}" << std::endl;
                 _coutMutexPtr->unlock();
             }
         }
-        else if (itemVector.empty())
+        else
         {
             _coutMutexPtr->lock();
             std::cout << _socketId << " " << _requestId << " " << map_server::ERROR_ << " {\"error\":" << map_server::UNKNOWN_ID
-                << ",\"message\":\"All element ids are unknown ('";
+                      << ",\"message\":\"All element ids are unknown ('";
 
             n = _elementIds.size();
             for (i = 0; i < n; ++i)
             {
                 std::cout << _elementIds[i];
-                if (i != n - 1) std::cout << " ";
+                if (i != n - 1)
+                {
+                    std::cout << " ";
+                }
             }
 
             std::cout << "') in RENDER request\"}" << std::endl;
             _coutMutexPtr->unlock();
         }
 
-        delete _svgCreator;
+        //delete _svgCreator;
 
         n = itemVector.size();
-        for (i = 0; i < n; ++i) delete itemVector[i];*/
+        for (i = 0; i < n; ++i)
+        {
+            delete itemVector[i];
+        }
     }
 
-    /*void RenderRequest::displayText(int resolutionIndex)
+    void RenderRequest::displayText(int resolutionIndex)
     {
-        const std::string fontFile = "arial.ttf";
+        /*const std::string fontFile = "arial.ttf";
 
-        FT_Library  library;
+        FT_Library library;
         int error = FT_Init_FreeType(&library);
         if (error)
         {
             _coutMutexPtr->lock();
             std::cout << _socketId << " " << _requestId << " " << map_server::ERROR_ << " {\"error\":" << map_server::FREE_TYPE_INIT_FAILED
-                << ",\"message\":\"FreeType library initialization failed\"}" << std::endl;
+                      << ",\"message\":\"FreeType library initialization failed\"}" << std::endl;
             _coutMutexPtr->unlock();
             return;
         }
@@ -414,7 +484,7 @@ namespace map_server
             FT_Done_FreeType(library);
             _coutMutexPtr->lock();
             std::cout << _socketId << " " << _requestId << " " << map_server::ERROR_ << " {\"error\":" << map_server::FONT_NOT_FOUND
-                << ",\"message\":\"Failed to load arial.ttf font\"}" << std::endl;
+                      << ",\"message\":\"Failed to load arial.ttf font\"}" << std::endl;
             _coutMutexPtr->unlock();
             return;
         }
@@ -427,9 +497,9 @@ namespace map_server
         int i, n = _itemVector3.size();
         for (i = 0; i < n; ++i)
         {
-            MapItem *item = _itemVector3[i];
+            MapItem* item = _itemVector3[i];
 
-            PointItem *pointItem = dynamic_cast<PointItem *>(item);
+            PointItem* pointItem = dynamic_cast<PointItem*>(item);
             if (pointItem != 0)
             {
                 double diameter = pointItem->getPointSize() * sizeFactor * _scale;
@@ -441,7 +511,7 @@ namespace map_server
                 pointItem->setY(y);
 
                 double radius = parameters.getPointRadiusCoeff() * diameter;
-                RepulsiveCenter *repulsiveCenter = new RepulsiveCenter(&parameters, x, y, 1.0, 0.0, radius, radius, parameters.getPointRefPotential(), true, false);
+                RepulsiveCenter* repulsiveCenter = new RepulsiveCenter(&parameters, x, y, 1.0, 0.0, radius, radius, parameters.getPointRefPotential(), true, false);
                 pointItem->addRepulsiveCenter(repulsiveCenter);
 
                 pointItem->setFontSize(floor(pointItem->getTextSize() * sizeFactor * _scale));
@@ -451,15 +521,15 @@ namespace map_server
             }
             else
             {
-                LineItem *lineItem = dynamic_cast<LineItem *>(item);
+                LineItem* lineItem = dynamic_cast<LineItem*>(item);
                 if (lineItem != 0)
                 {
-                    const PointList *pointList = lineItem->getPointList(resolutionIndex);
+                    const PointList* pointList = lineItem->getPointList(resolutionIndex);
                     int j, m = pointList->getPointCount();
                     for (j = 0; j < m - 1; ++j)
                     {
-                        const double *point1 = pointList->getPoint(j);
-                        const double *point2 = pointList->getPoint(j + 1);
+                        const double* point1 = pointList->getPoint(j);
+                        const double* point2 = pointList->getPoint(j + 1);
                         double x1 = (point1[4] - _xFocus) * _scale + 0.5 * _widthInPixels;
                         double y1 = (point1[5] - _yFocus) * _scale + 0.5 * _heightInPixels;
                         double x2 = (point2[4] - _xFocus) * _scale + 0.5 * _widthInPixels;
@@ -473,7 +543,7 @@ namespace map_server
                             double radius2 = parameters.getSegmentRadius2Coeff() * lineItem->getLineSize() * sizeFactor * _scale;
                             double axisDx = x2 - x1;
                             double axisDy = y2 - y1;
-                            RepulsiveCenter *repulsiveCenter = new RepulsiveCenter(&parameters, x, y, axisDx, axisDy, radius1, radius2, parameters.getSegmentRefPotential(), false, false);
+                            RepulsiveCenter* repulsiveCenter = new RepulsiveCenter(&parameters, x, y, axisDx, axisDy, radius1, radius2, parameters.getSegmentRefPotential(), false, false);
                             lineItem->addRepulsiveCenter(repulsiveCenter);
                         }
                     }
@@ -487,13 +557,13 @@ namespace map_server
                         int k;
                         for (k = 0; k < associatedLineCount; ++k)
                         {
-                            LineItem *associatedLine = lineItem->getAssociatedLine(k);
-                            const PointList *pointList2 = associatedLine->getPointList(resolutionIndex);
+                            LineItem* associatedLine = lineItem->getAssociatedLine(k);
+                            const PointList* pointList2 = associatedLine->getPointList(resolutionIndex);
 
                             int j, m = pointList2->getPointCount();
                             for (j = 0; j < m; ++j)
                             {
-                                const double *point = pointList2->getPoint(j);
+                                const double* point = pointList2->getPoint(j);
                                 double x = (point[4] - _xFocus) * _scale + 0.5 * _widthInPixels;
                                 double y = (point[5] - _yFocus) * _scale + 0.5 * _heightInPixels;
                                 lineItem->addPoint(x, y, j == 0);
@@ -505,14 +575,14 @@ namespace map_server
                 }
                 else
                 {
-                    FilledPolygonItem *filledPolygonItem = dynamic_cast<FilledPolygonItem *>(item);
+                    FilledPolygonItem* filledPolygonItem = dynamic_cast<FilledPolygonItem*>(item);
                     if (filledPolygonItem != 0)
                     {
-                        const PointList *pointList = filledPolygonItem->getPointList(resolutionIndex);
+                        const PointList* pointList = filledPolygonItem->getPointList(resolutionIndex);
                         int j, m = pointList->getPointCount();
                         for (j = 0; j < m; ++j)
                         {
-                            const double *point = pointList->getPoint(j);
+                            const double* point = pointList->getPoint(j);
                             double x = (point[4] - _xFocus) * _scale + 0.5 * _widthInPixels;
                             double y = (point[5] - _yFocus) * _scale + 0.5 * _heightInPixels;
                             filledPolygonItem->addPoint(x, y);
@@ -529,12 +599,15 @@ namespace map_server
         FT_Done_FreeType(library);
 
         textDisplayer.start();
-        if (_svgCreator != 0) _svgCreator->execute();
-    }*/
+        if (_svgCreator != 0)
+        {
+            _svgCreator->execute();
+        }*/
+    }
 
-    /*void RenderRequest::setTextInfo(MapItem *item, FT_Face face)
+    void RenderRequest::setTextInfo(MapItem* item, FT_Face face)
     {
-        const NameTranslation *name = item->getName();
+        /*const NameTranslation *name = item->getName();
         if (name == 0) return;
 
         int i, n = name->getNameCount();
@@ -559,6 +632,6 @@ namespace map_server
                     else delete textInfo;
                 }
             }
-        }
-    }*/
+        }*/
+    }
 }

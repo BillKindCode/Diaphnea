@@ -117,6 +117,24 @@
     <ClInclude Include="Data\PointLook.h">
       <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
+    <ClInclude Include="Data\LineItem.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\MultipointItem.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\LineLook.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\PolygonLook.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\Point.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\FilledPolygonItem.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="map_server.cpp">
@@ -1770,6 +1788,24 @@
       <Filter>Fichiers sources\TextDisplayer</Filter>
     </ClCompile>
     <ClCompile Include="Data\PointLook.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\LineItem.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\MultipointItem.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\LineLook.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\PolygonLook.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\Point.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\FilledPolygonItem.cpp">
       <Filter>Fichiers sources\Data</Filter>
     </ClCompile>
   </ItemGroup>

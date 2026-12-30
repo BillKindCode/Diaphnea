@@ -3,7 +3,7 @@
 
 #pragma once
 
-//#include "ElementTypeEnum.h"
+#include "ElementTypeEnum.h"
 
 #include <map>
 #include <string>
@@ -34,13 +34,13 @@ namespace map_server
 
         _Releases_lock_(_mutex) void unlock(void) { _mutex.unlock(); }
 
-        /*ElementTypeEnum getElementType(const std::string& elementId);
-        const PointElement *getLastElementAsPoint(void) const;
-        const LineElement *getLastElementAsLine(void) const;
-        const PolygonElement *getLastElementAsPolygon(void) const;*/
+        ElementTypeEnum getElementType(const std::string& elementId);
+        const PointElement* getLastElementAsPoint(void) const;
+        const LineElement* getLastElementAsLine(void) const;
+        const PolygonElement* getLastElementAsPolygon(void) const;
 
         const char* getElementInfoJson(const std::string& elementId) const;
 
-        //int getLanguageIndex(const std::string& languageId) const;
+        int getLanguageIndex(const std::string& languageId) const;
     };
 }

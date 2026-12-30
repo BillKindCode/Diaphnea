@@ -3,7 +3,7 @@
 
 #include "CommonData.h"
 #include "ElementInfo.h"
-//#include "MapData.h"
+#include "MapData.h"
 #include "PointElement.h"
 #include "LineElement.h"
 #include "PolygonElement.h"
@@ -54,9 +54,9 @@ namespace map_server
         }
     }
 
-    /*ElementTypeEnum CommonData::getElementType(const std::string& elementId)
+    ElementTypeEnum CommonData::getElementType(const std::string& elementId)
     {
-        std::map<std::string, ElementInfo *>::const_iterator it = _elementInfoMap.find(elementId);
+        std::map<std::string, ElementInfo*>::const_iterator it = _elementInfoMap.find(elementId);
 
         if (it != _elementInfoMap.end())
         {
@@ -67,20 +67,20 @@ namespace map_server
         return map_server::NO_TYPE;
     }
 
-    const PointElement *CommonData::getLastElementAsPoint(void) const
+    const PointElement* CommonData::getLastElementAsPoint(void) const
     {
         return PointElement::get(_lastElementOffset);
     }
 
-    const LineElement *CommonData::getLastElementAsLine(void) const
+    const LineElement* CommonData::getLastElementAsLine(void) const
     {
         return LineElement::get(_lastElementOffset);
     }
 
-    const PolygonElement *CommonData::getLastElementAsPolygon(void) const
+    const PolygonElement* CommonData::getLastElementAsPolygon(void) const
     {
         return PolygonElement::get(_lastElementOffset);
-    }*/
+    }
 
     const char* CommonData::getElementInfoJson(const std::string& elementId) const
     {
@@ -108,14 +108,14 @@ namespace map_server
         return 0;
     }
 
-    /*int CommonData::getLanguageIndex(const std::string& languageId) const
+    int CommonData::getLanguageIndex(const std::string& languageId) const
     {
         std::map<std::string, int>::const_iterator it = _languageIdMap.find(languageId);
         if (it != _languageIdMap.end())
         {
             return (*it).second;
         }
+
         return -1;
     }
-    */
 }
