@@ -1,4 +1,7 @@
-﻿using System.Text.Json;
+﻿// SPDX-FileCopyrightText: 2026 Christophe LEFEBVRE <https://github.com/ChrL73>
+// SPDX-License-Identifier: AGPL-3.0-only
+
+using System.Text.Json;
 
 namespace MapServer.Tests
 {

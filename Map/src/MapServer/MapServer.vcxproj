@@ -154,6 +154,7 @@
     <ClInclude Include="MessageTypeEnum.h" />
     <ClInclude Include="Requests\ElementInfoRequest.h" />
     <ClInclude Include="Requests\ElementsInfoRequest.h" />
+    <ClInclude Include="Requests\ItemDataRequest.h" />
     <ClInclude Include="Requests\MapInfoRequest.h" />
     <ClInclude Include="Requests\Request.h" />
     <ClInclude Include="ThreadInfo.h" />
@@ -697,6 +698,7 @@
     <ClCompile Include="map_server.cpp" />
     <ClCompile Include="Requests\ElementInfoRequest.cpp" />
     <ClCompile Include="Requests\ElementsInfoRequest.cpp" />
+    <ClCompile Include="Requests\ItemDataRequest.cpp" />
     <ClCompile Include="Requests\MapInfoRequest.cpp" />
     <ClCompile Include="Requests\Request.cpp" />
     <ClCompile Include="ThreadInfo.cpp" />

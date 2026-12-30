@@ -81,6 +81,9 @@
     <ClInclude Include="Requests\ElementsInfoRequest.h">
       <Filter>Fichiers d%27en-tête\Requests</Filter>
     </ClInclude>
+    <ClInclude Include="Requests\ItemDataRequest.h">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="map_server.cpp">
@@ -1704,6 +1707,9 @@
       <Filter>Fichiers sources\Data</Filter>
     </ClCompile>
     <ClCompile Include="Requests\ElementsInfoRequest.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\ItemDataRequest.cpp">
       <Filter>Fichiers sources\Requests</Filter>
     </ClCompile>
   </ItemGroup>

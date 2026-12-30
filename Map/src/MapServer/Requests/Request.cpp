@@ -6,7 +6,7 @@
 #include "MapInfoRequest.h"
 #include "ElementInfoRequest.h"
 #include "ElementsInfoRequest.h"
-//#include "ItemDataRequest.h"
+#include "ItemDataRequest.h"
 //#include "RenderRequest.h"
 #include "../ErrorEnum.h"
 //#include "SvgCustomColor.h"
@@ -111,7 +111,7 @@ namespace map_server
 
                 return new ElementsInfoRequest(commonData, tokenVector[0], tokenVector[1], elementIds);
             }
-            /*else if (requestType == map_server::ITEM_DATA)
+            else if (requestType == map_server::ITEM_DATA)
             {
                 if (tokenCount < 6)
                 {
@@ -152,7 +152,7 @@ namespace map_server
 
                 return new ItemDataRequest(tokenVector[0], tokenVector[1], itemId, resolutionIndex);
             }
-            else if (requestType == map_server::RENDER)
+            /*else if (requestType == map_server::RENDER)
             {
                 int i;
                 if (tokenCount < 12)
