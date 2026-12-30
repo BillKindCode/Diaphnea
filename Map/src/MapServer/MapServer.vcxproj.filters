@@ -31,6 +31,12 @@
     <Filter Include="Fichiers sources\Requests">
       <UniqueIdentifier>{2b2b0aae-79de-4693-98c5-928435f847e7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\TextDisplayer">
+      <UniqueIdentifier>{dfe5d8af-34a7-494d-84de-e8b82edaa532}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\TextDisplayer">
+      <UniqueIdentifier>{e0473763-26eb-48cd-8b03-507411fdb5d1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MapServer.h">
@@ -83,6 +89,33 @@
     </ClInclude>
     <ClInclude Include="Requests\ItemDataRequest.h">
       <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\SvgCustomColor.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Requests\RenderRequest.h">
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\PointItem.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\MapItem.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="TextDisplayer\RepulsiveCenter.h">
+      <Filter>Fichiers d%27en-tête\TextDisplayer</Filter>
+    </ClInclude>
+    <ClInclude Include="TextDisplayer\TextDisplayerParameters.h">
+      <Filter>Fichiers d%27en-tête\TextDisplayer</Filter>
+    </ClInclude>
+    <ClInclude Include="TextDisplayer\TextInfo.h">
+      <Filter>Fichiers d%27en-tête\TextDisplayer</Filter>
+    </ClInclude>
+    <ClInclude Include="TextDisplayer\TextInfoLine.h">
+      <Filter>Fichiers d%27en-tête\TextDisplayer</Filter>
+    </ClInclude>
+    <ClInclude Include="Data\PointLook.h">
+      <Filter>Fichiers d%27en-tête\Data</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1711,6 +1744,33 @@
     </ClCompile>
     <ClCompile Include="Requests\ItemDataRequest.cpp">
       <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\SvgCustomColor.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Requests\RenderRequest.cpp">
+      <Filter>Fichiers sources\Requests</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\PointItem.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\MapItem.cpp">
+      <Filter>Fichiers sources\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="TextDisplayer\RepulsiveCenter.cpp">
+      <Filter>Fichiers sources\TextDisplayer</Filter>
+    </ClCompile>
+    <ClCompile Include="TextDisplayer\TextDisplayerParameters.cpp">
+      <Filter>Fichiers sources\TextDisplayer</Filter>
+    </ClCompile>
+    <ClCompile Include="TextDisplayer\TextInfo.cpp">
+      <Filter>Fichiers sources\TextDisplayer</Filter>
+    </ClCompile>
+    <ClCompile Include="TextDisplayer\TextInfoLine.cpp">
+      <Filter>Fichiers sources\TextDisplayer</Filter>
+    </ClCompile>
+    <ClCompile Include="Data\PointLook.cpp">
+      <Filter>Fichiers sources\Data</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

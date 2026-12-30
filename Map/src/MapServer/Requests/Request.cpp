@@ -7,9 +7,9 @@
 #include "ElementInfoRequest.h"
 #include "ElementsInfoRequest.h"
 #include "ItemDataRequest.h"
-//#include "RenderRequest.h"
+#include "RenderRequest.h"
 #include "../ErrorEnum.h"
-//#include "SvgCustomColor.h"
+#include "SvgCustomColor.h"
 
 #include <string>
 #include <iostream>
@@ -152,7 +152,7 @@ namespace map_server
 
                 return new ItemDataRequest(tokenVector[0], tokenVector[1], itemId, resolutionIndex);
             }
-            /*else if (requestType == map_server::RENDER)
+            else if (requestType == map_server::RENDER)
             {
                 int i;
                 if (tokenCount < 12)
@@ -302,7 +302,7 @@ namespace map_server
 
                 return new RenderRequest(commonData, tokenVector[0], tokenVector[1], tokenVector[4], widthInPixels, heightInPixels, lookIndex, elementIds,
                                          customColorMap, scale, xFocus, yFocus);
-            }*/
+            }
         }
 
         _coutMutexPtr->lock();

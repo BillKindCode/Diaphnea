@@ -70,6 +70,9 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -147,7 +150,10 @@
     <ClInclude Include="Data\ElementTypeEnum.h" />
     <ClInclude Include="Data\LineElement.h" />
     <ClInclude Include="Data\MapData.h" />
+    <ClInclude Include="Data\MapItem.h" />
     <ClInclude Include="Data\PointElement.h" />
+    <ClInclude Include="Data\PointItem.h" />
+    <ClInclude Include="Data\PointLook.h" />
     <ClInclude Include="Data\PolygonElement.h" />
     <ClInclude Include="ErrorEnum.h" />
     <ClInclude Include="MapServer.h" />
@@ -156,7 +162,13 @@
     <ClInclude Include="Requests\ElementsInfoRequest.h" />
     <ClInclude Include="Requests\ItemDataRequest.h" />
     <ClInclude Include="Requests\MapInfoRequest.h" />
+    <ClInclude Include="Requests\RenderRequest.h" />
     <ClInclude Include="Requests\Request.h" />
+    <ClInclude Include="Requests\SvgCustomColor.h" />
+    <ClInclude Include="TextDisplayer\RepulsiveCenter.h" />
+    <ClInclude Include="TextDisplayer\TextDisplayerParameters.h" />
+    <ClInclude Include="TextDisplayer\TextInfo.h" />
+    <ClInclude Include="TextDisplayer\TextInfoLine.h" />
     <ClInclude Include="ThreadInfo.h" />
   </ItemGroup>
   <ItemGroup>
@@ -692,7 +704,10 @@
     <ClCompile Include="..\..\generated\cpp\_France\_Yonne.cpp" />
     <ClCompile Include="Data\CommonData.cpp" />
     <ClCompile Include="Data\LineElement.cpp" />
+    <ClCompile Include="Data\MapItem.cpp" />
     <ClCompile Include="Data\PointElement.cpp" />
+    <ClCompile Include="Data\PointItem.cpp" />
+    <ClCompile Include="Data\PointLook.cpp" />
     <ClCompile Include="Data\PolygonElement.cpp" />
     <ClCompile Include="MapServer.cpp" />
     <ClCompile Include="map_server.cpp" />
@@ -700,7 +715,13 @@
     <ClCompile Include="Requests\ElementsInfoRequest.cpp" />
     <ClCompile Include="Requests\ItemDataRequest.cpp" />
     <ClCompile Include="Requests\MapInfoRequest.cpp" />
+    <ClCompile Include="Requests\RenderRequest.cpp" />
     <ClCompile Include="Requests\Request.cpp" />
+    <ClCompile Include="Requests\SvgCustomColor.cpp" />
+    <ClCompile Include="TextDisplayer\RepulsiveCenter.cpp" />
+    <ClCompile Include="TextDisplayer\TextDisplayerParameters.cpp" />
+    <ClCompile Include="TextDisplayer\TextInfo.cpp" />
+    <ClCompile Include="TextDisplayer\TextInfoLine.cpp" />
     <ClCompile Include="ThreadInfo.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
