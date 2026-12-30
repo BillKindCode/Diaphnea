@@ -15,7 +15,7 @@ namespace map_server
     LineItem::LineItem(const LineElement* lineElement, const NameTranslation* name, const MultipointItem* multipointItem, const LineLook* lineLook) :
         MapItem(multipointItem->getItemId(), lineElement->getElementId(), lineElement->getImportance(), multipointItem->getXMin(), multipointItem->getXMax(),
                 multipointItem->getYMin(), multipointItem->getYMax(), 3 * lineLook->getLookId(),
-                lineLook->getTextColor(), lineLook->getLineOpacity(), lineLook->getTextSize(), lineElement->getFramingLevel(), name),
+                lineLook->getTextColor(), lineLook->getTextOpacity(), lineLook->getTextSize(), lineElement->getFramingLevel(), name),
         _lineLookId(3 * lineLook->getLookId() + 1),
         _lineZIndex(lineLook->getLineZIndex()),
         _lineColor(lineLook->getLineColor()),
