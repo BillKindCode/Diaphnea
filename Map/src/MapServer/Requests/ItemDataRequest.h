@@ -13,7 +13,7 @@ namespace map_server
         const int _itemId;
         const int _resolutionIndex;
 
-        void execute(void);
+        void execute(void) override;
 
     public:
         ItemDataRequest(const char* socketId, const char* requestId, int itemId, int resolutionIndex) :

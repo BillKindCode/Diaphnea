@@ -82,7 +82,7 @@
       <Filter>Fichiers d%27en-tête\Requests</Filter>
     </ClInclude>
     <ClInclude Include="Requests\ItemDataRequest.h">
-      <Filter>Fichiers sources\Requests</Filter>
+      <Filter>Fichiers d%27en-tête\Requests</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

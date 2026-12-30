@@ -210,6 +210,21 @@ namespace MapDataProcessing
                 }
             }
 
+            double previousSampleLength = 0.0;
+
+            foreach (XmlResolution resolution in mapData.resolutionList)
+            {
+                double sampleLength = resolution.sampleLength1 * resolution.sampleRatio;
+
+                if (sampleLength <= previousSampleLength)
+                {
+                    MessageLogger.AddMessage(XmlLogLevelEnum.ERROR, "Sampling lengths must be in strictly increasing order");
+                    return -1;
+                }
+
+                previousSampleLength = sampleLength;
+            }
+
             _mapData = new MapData(mapData);
 
             MessageLogger.LogFileName = mapData.parameters.logFileName;
