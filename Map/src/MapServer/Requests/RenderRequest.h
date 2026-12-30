@@ -40,7 +40,7 @@ namespace map_server
         bool _testMode;
         std::vector<MapItem*> _itemVector3;
 
-        void execute(void);
+        void execute(void) override;
         void displayText(int resolutionIndex);
         void setTextInfo(MapItem* item, FT_Face face);
 

@@ -43,7 +43,7 @@ namespace map_server
             }
             else
             {
-                r2 = 0.0;
+                _notExcludingPotentialTable1[i] = 0.0;
             }
         }
 

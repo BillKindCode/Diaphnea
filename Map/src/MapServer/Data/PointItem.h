@@ -23,9 +23,9 @@ namespace map_server
         double _y;
         double _diameter;
 
-        int getElementLookId(void) const { return _pointLookId; }
-        bool hasResolution(void) const { return false; }
-        int getZIndex(void) const { return _pointZIndex; }
+        int getElementLookId(void) const override { return _pointLookId; }
+        bool hasResolution(void) const override { return false; }
+        int getZIndex(void) const override { return _pointZIndex; }
 
     public:
         PointItem(const PointElement* pointElement, const NameTranslation* name, const PointLook* pointLook);

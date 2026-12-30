@@ -22,7 +22,7 @@ namespace map_server
     {
         const double minFontSize = 5.0;
         const double maxFontSize = 100.0;
-        if (fontSize < minFontSize || fontSize > maxFontSize)
+        if (_lineVector.empty() || fontSize < minFontSize || fontSize > maxFontSize)
         {
             return;
         }
